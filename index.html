@@ -320,6 +320,16 @@
       return;
     }
 
+    if (
+      CLOUDINARY_CLOUD_NAME.includes("SENIN_") ||
+      CLOUDINARY_UPLOAD_PRESET.includes("SENIN_")
+    ) {
+      yuklemeMesaj.textContent = "Lütfen kod içindeki CLOUDINARY_CLOUD_NAME ve CLOUDINARY_UPLOAD_PRESET alanlarını kendi bilgilerinizle doldurunuz.";
+      yuklemeMesaj.className = "hata";
+      yuklemeMesaj.classList.remove("gizli");
+      return;
+    }
+
     yukleButon.disabled = true;
     resimOnizleme.classList.add("gizli");
     resimUrl.classList.add("gizli");
